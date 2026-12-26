@@ -48,6 +48,7 @@ The quote comes from Sato Route (`GET https://satohub.ai/api/route/swap`, throug
 
 The parts you would change, in order:
 
+- **Or start from a kit.** Sato Agent: the onchain agent kit. One install gives any AI agent its own wallet, swaps, Hyperliquid perps, x402 payments and purchases, inside limits its owner sets. <https://satohub.ai/kit>
 - **Signing.** Swap `PolicyWallet` for a signer that enforces its policy on the server that holds the key, not in this process. Ask Sato Hub's `recommend_stack` for the wallet slot of your own goal, and run Preflight on whatever you pick. A pick is a record of what is open, active and verifiable, not an endorsement.
 - **Execution.** Sending a `taker` to Sato Route returns an unsigned transaction. Simulate it, sign it with your signer, and check the fee disclosure again before you sign.
 - **A loop.** `src/agent.ts` runs one pass. An agent runs it on a schedule and keeps state between passes.
